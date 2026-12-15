@@ -63,6 +63,20 @@ public class Polynomial {
 	 */
 	public void setCoefficient(int n, double c) {
 		
+		if(coefficients.length-1==n){
+			coefficients[n] = c;
+			coefficients = cut0OfEnd(coefficients);
+		}
+		else if(coefficients.length<=n && c!=0){
+			coefficients = Arrays.copyOf(coefficients, n+1);
+			coefficients[n] = c;
+		}
+		else{
+			coefficients[n] = c;
+		}
+
+
+
 	}
 
 	/*

@@ -1,19 +1,21 @@
 package il.ac.tau.cs.software1.polynomial;
 
+import java.util.Arrays;
+
 /*
  * A polynomial with real coefficients: p(x) = a0 + a1*x + a2*x^2 + ... + an*x^n
  */
 public class Polynomial {
 
 	// TODO (Question 1): add the field(s) that represent the polynomial. Use arrays only.
+	private double[] coefficients ;
 
 	/*
 	 * Creates the zero polynomial: p(x) = 0 for every x.
 	 */
 	public Polynomial() {
-		// TODO (Question 1): implement
+		this.coefficients = new double[1];
 	}
-
 	/*
 	 * Creates a new polynomial with the given coefficients:
 	 * coefficients[i] is the coefficient of x^i.
@@ -21,8 +23,16 @@ public class Polynomial {
 	 * @pre: coefficients != null && coefficients.length >= 1
 	 * @post: later changes to the given array do not change this polynomial
 	 */
+	private double[] cut0OfEnd(double[] arr){
+		if(arr.length == 1) return arr.clone();
+		int newLength = arr.length;
+		while (newLength > 0 && arr[newLength - 1] == 0.0) {
+    		newLength--;
+		}
+		return Arrays.copyOf(arr, newLength);
+	}
 	public Polynomial(double[] coefficients) {
-		// TODO (Question 1): implement
+		this.coefficients = cut0OfEnd(coefficients);
 	}
 
 	/*
@@ -30,8 +40,8 @@ public class Polynomial {
 	 * The degree of the zero polynomial is 0.
 	 */
 	public int getDegree() {
-		// TODO (Question 1): implement
-		return 0;
+		if(coefficients.length==0 & coefficients[0]==0) return 0;
+		return coefficients.length-1;
 	}
 
 	/*
@@ -41,8 +51,8 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public double getCoefficient(int n) {
-		// TODO (Question 1): implement
-		return 0.0;
+		if(n>=coefficients.length) return 0;
+		return coefficients[n];
 	}
 
 	/*
@@ -52,7 +62,7 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+		
 	}
 
 	/*

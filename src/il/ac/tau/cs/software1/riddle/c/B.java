@@ -6,7 +6,7 @@ package il.ac.tau.cs.software1.riddle.c;
 public class B {
 
 	public static void main(String[] args) {
-		int j = 0;//1,2,3
+		int j = 0;
 		j += A.getFirst();
 		j += A.getSecond();
 		j += A.getThird();
